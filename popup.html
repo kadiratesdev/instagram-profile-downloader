@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instagram Bulk Downloader</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel-soft: #f1f4f8;
+      --text: #171a21;
+      --muted: #667085;
+      --line: #dfe5ee;
+      --accent: #0f766e;
+      --accent-strong: #0b5f59;
+      --ink: #101828;
+      --danger: #b42318;
+      --shadow: 0 18px 50px rgb(16 24 40 / 0.14);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 420px;
+      min-height: 580px;
+      margin: 0;
+      background:
+        radial-gradient(circle at 24px 0, rgb(15 118 110 / 0.14), transparent 190px),
+        linear-gradient(180deg, #ffffff 0%, var(--bg) 52%, #eef3f7 100%);
+      color: var(--text);
+      font: 13px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    select,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .app {
+      display: grid;
+      gap: 12px;
+      padding: 14px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brandIcon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgb(15 118 110 / 0.24);
+    }
+
+    .brandText {
+      display: grid;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .brandText strong {
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 780;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .brandText span {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .context {
+      display: grid;
+      gap: 6px;
+      padding: 11px 12px;
+      border: 1px solid rgb(15 118 110 / 0.22);
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 0.82);
+      box-shadow: 0 10px 30px rgb(16 24 40 / 0.08);
+    }
+
+    .contextLabel {
+      color: var(--ink);
+      font-weight: 720;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      min-height: 20px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .panel {
+      display: grid;
+      gap: 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 0.88);
+      box-shadow: var(--shadow);
+      padding: 12px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field {
+      display: grid;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      padding: 0 10px;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: rgb(15 118 110 / 0.72);
+      box-shadow: 0 0 0 3px rgb(15 118 110 / 0.12);
+    }
+
+    .checkRow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 32px;
+      color: var(--ink);
+      font-weight: 650;
+    }
+
+    .checkRow input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 720;
+      padding: 0 11px;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease, color 140ms ease;
+    }
+
+    .button:hover:not(:disabled) {
+      border-color: rgb(15 118 110 / 0.42);
+      transform: translateY(-1px);
+    }
+
+    .button:disabled {
+      cursor: not-allowed;
+      opacity: 0.56;
+    }
+
+    .button.primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .button.primary:hover:not(:disabled) {
+      border-color: var(--accent-strong);
+      background: var(--accent-strong);
+    }
+
+    .button.soft {
+      background: var(--panel-soft);
+    }
+
+    .button.danger {
+      color: var(--danger);
+    }
+
+    .selectionBar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      align-items: end;
+      padding-top: 2px;
+    }
+
+    .mediaList {
+      display: grid;
+      gap: 10px;
+      max-height: 280px;
+      overflow: auto;
+      padding-right: 2px;
+    }
+
+    .empty {
+      display: grid;
+      place-items: center;
+      min-height: 110px;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 0.72);
+      color: var(--muted);
+      text-align: center;
+      padding: 16px;
+    }
+
+    .mediaCard {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    .preview {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 16 / 10;
+      background: #0f172a;
+      overflow: hidden;
+    }
+
+    .preview img,
+    .preview video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 1;
+      border-radius: 999px;
+      background: rgb(16 24 40 / 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 760;
+      padding: 4px 8px;
+    }
+
+    .cardFooter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+    }
+
+    .cardFooter input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex: 0 0 auto;
+    }
+
+    .meta {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .meta strong {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .meta span {
+      color: var(--muted);
+      font-size: 11px;
+      overflow-wrap: anywhere;
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: #7b8494;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 2px 0 1px;
+    }
+
+    .footer a {
+      opacity: 0.82;
+    }
+
+    .footer a:hover {
+      opacity: 1;
+      color: var(--accent-strong);
+    }
+
+    .dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #a4acb9;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .button {
+        transition: none;
+      }
+
+      .button:hover:not(:disabled) {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar" aria-label="Eklenti başlığı">
+      <div class="brand">
+        <img class="brandIcon" src="icons/icon48.png" width="42" height="42" alt="">
+        <div class="brandText">
+          <strong>Instagram Bulk Downloader</strong>
+          <span>Story, highlight ve profil medyaları</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="context" aria-label="Durum">
+      <div id="contextLabel" class="contextLabel">Sekme kontrol ediliyor...</div>
+      <div id="status" class="status">Hazır.</div>
+    </section>
+
+    <section class="panel" aria-label="Toplama ve indirme araçları">
+      <div class="toolbar">
+        <button id="scanButton" class="button primary" type="button">Tara</button>
+        <button id="refreshButton" class="button soft" type="button">Listeyi yenile</button>
+        <button id="autoButton" class="button" type="button">Otomatik topla</button>
+        <button id="clearButton" class="button danger" type="button">Temizle</button>
+      </div>
+
+      <div class="controls">
+        <label class="field">
+          Adım
+          <input id="stepsInput" type="number" min="1" max="250" value="50">
+        </label>
+        <label class="field">
+          Gecikme
+          <input id="delayInput" type="number" min="800" max="8000" step="100" value="1800">
+        </label>
+      </div>
+
+      <label class="checkRow">
+        <input id="flatFolderCheckbox" type="checkbox" checked>
+        Hepsini aynı dizine kaydet
+      </label>
+
+      <div class="toolbar">
+        <button id="downloadAllButton" class="button primary" type="button">Tümünü ZIP indir</button>
+        <button id="downloadSelectedButton" class="button" type="button">Seçilileri indir</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Medya listesi">
+      <div class="selectionBar">
+        <label class="field">
+          Filtre
+          <select id="filterSelect">
+            <option value="all">Tümü</option>
+            <option value="image">Görseller</option>
+            <option value="video">Videolar</option>
+          </select>
+        </label>
+        <button id="selectAllButton" class="button soft" type="button">Seç</button>
+        <button id="selectNoneButton" class="button soft" type="button">Bırak</button>
+      </div>
+
+      <div id="mediaList" class="mediaList" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer" aria-label="Geliştirici bağlantıları">
+      <a href="https://kadirates.dev/" target="_blank" rel="noreferrer">kadirates.dev</a>
+      <span class="dot" aria-hidden="true"></span>
+      <a href="https://github.com/kadiratesdev/" target="_blank" rel="noreferrer" aria-label="GitHub profili">GitHub</a>
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

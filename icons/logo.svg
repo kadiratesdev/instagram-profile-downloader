@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Instagram Bulk Downloader logo">
+  <defs>
+    <linearGradient id="bg" x1="18" y1="12" x2="112" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="0.48" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#14b8a6"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="73" y1="31" x2="103" y2="65" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9fffb"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#bg)"/>
+  <path d="M34 32.5c0-5.25 4.25-9.5 9.5-9.5h30.7c2.52 0 4.94 1 6.72 2.78l20.3 20.3A9.5 9.5 0 0 1 104 52.8v42.7c0 5.25-4.25 9.5-9.5 9.5h-51c-5.25 0-9.5-4.25-9.5-9.5v-63Z" fill="#ffffff" opacity=".94"/>
+  <path d="M75 24.5V45c0 4.42 3.58 8 8 8h20.5" fill="url(#fold)"/>
+  <path d="M48 71h32m-16-16v33m0 0L49 73m15 15 15-15" fill="none" stroke="#0f766e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M43 100h42" fill="none" stroke="#111827" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+</svg>
