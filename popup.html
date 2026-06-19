@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -367,75 +367,76 @@
 </head>
 <body>
   <main class="app">
-    <header class="topbar" aria-label="Eklenti başlığı">
+    <header class="topbar" data-i18n-aria="ariaExtensionHeader">
       <div class="brand">
         <img class="brandIcon" src="icons/icon48.png" width="42" height="42" alt="">
         <div class="brandText">
-          <strong>Instagram Bulk Downloader</strong>
-          <span>Story, highlight ve profil medyaları</span>
+          <strong data-i18n="extName">Instagram Bulk Downloader</strong>
+          <span data-i18n="brandSubtitle">Story, highlight ve profil medyaları</span>
         </div>
       </div>
     </header>
 
-    <section class="context" aria-label="Durum">
-      <div id="contextLabel" class="contextLabel">Sekme kontrol ediliyor...</div>
-      <div id="status" class="status">Hazır.</div>
+    <section class="context" data-i18n-aria="ariaStatus">
+      <div id="contextLabel" class="contextLabel" data-i18n="statusCheckingTab">Sekme kontrol ediliyor...</div>
+      <div id="status" class="status" data-i18n="statusReady">Hazır.</div>
     </section>
 
-    <section class="panel" aria-label="Toplama ve indirme araçları">
+    <section class="panel" data-i18n-aria="ariaTools">
       <div class="toolbar">
-        <button id="scanButton" class="button primary" type="button">Tara</button>
-        <button id="refreshButton" class="button soft" type="button">Listeyi yenile</button>
-        <button id="autoButton" class="button" type="button">Otomatik topla</button>
-        <button id="clearButton" class="button danger" type="button">Temizle</button>
+        <button id="scanButton" class="button primary" type="button" data-i18n="btnScan">Tara</button>
+        <button id="refreshButton" class="button soft" type="button" data-i18n="btnRefresh">Listeyi yenile</button>
+        <button id="autoButton" class="button" type="button" data-i18n="btnAutoCollect">Otomatik topla</button>
+        <button id="clearButton" class="button danger" type="button" data-i18n="btnClear">Temizle</button>
       </div>
 
       <div class="controls">
         <label class="field">
-          Adım
+          <span data-i18n="labelSteps">Adım</span>
           <input id="stepsInput" type="number" min="1" max="250" value="50">
         </label>
         <label class="field">
-          Gecikme
+          <span data-i18n="labelDelay">Gecikme</span>
           <input id="delayInput" type="number" min="800" max="8000" step="100" value="1800">
         </label>
       </div>
 
       <label class="checkRow">
         <input id="flatFolderCheckbox" type="checkbox" checked>
-        Hepsini aynı dizine kaydet
+        <span data-i18n="flatFolderLabel">Hepsini aynı dizine kaydet</span>
       </label>
 
       <div class="toolbar">
-        <button id="downloadAllButton" class="button primary" type="button">Tümünü ZIP indir</button>
-        <button id="downloadSelectedButton" class="button" type="button">Seçilileri indir</button>
+        <button id="downloadAllButton" class="button primary" type="button" data-i18n="btnDownloadAllZip">Tümünü ZIP indir</button>
+        <button id="downloadSelectedButton" class="button" type="button" data-i18n="btnDownloadSelected">Seçilileri indir</button>
       </div>
     </section>
 
-    <section class="panel" aria-label="Medya listesi">
+    <section class="panel" data-i18n-aria="ariaMediaList">
       <div class="selectionBar">
         <label class="field">
-          Filtre
+          <span data-i18n="labelFilter">Filtre</span>
           <select id="filterSelect">
-            <option value="all">Tümü</option>
-            <option value="image">Görseller</option>
-            <option value="video">Videolar</option>
+            <option value="all" data-i18n="filterAll">Tümü</option>
+            <option value="image" data-i18n="filterImages">Görseller</option>
+            <option value="video" data-i18n="filterVideos">Videolar</option>
           </select>
         </label>
-        <button id="selectAllButton" class="button soft" type="button">Seç</button>
-        <button id="selectNoneButton" class="button soft" type="button">Bırak</button>
+        <button id="selectAllButton" class="button soft" type="button" data-i18n="btnSelectAll">Seç</button>
+        <button id="selectNoneButton" class="button soft" type="button" data-i18n="btnDeselectAll">Bırak</button>
       </div>
 
       <div id="mediaList" class="mediaList" aria-live="polite"></div>
     </section>
 
-    <footer class="footer" aria-label="Geliştirici bağlantıları">
+    <footer class="footer" data-i18n-aria="ariaDeveloperLinks">
       <a href="https://kadirates.dev/" target="_blank" rel="noreferrer">kadirates.dev</a>
       <span class="dot" aria-hidden="true"></span>
-      <a href="https://github.com/kadiratesdev/" target="_blank" rel="noreferrer" aria-label="GitHub profili">GitHub</a>
+      <a href="https://github.com/kadiratesdev/" target="_blank" rel="noreferrer" data-i18n-aria="ariaGitHub">GitHub</a>
     </footer>
   </main>
 
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

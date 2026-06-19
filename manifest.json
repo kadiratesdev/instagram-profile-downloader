@@ -1,7 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Instagram Bulk Downloader",
-  "description": "Tarayıcıda erişebildiğin Instagram profil, story ve highlight medyalarını toplu indirmeye yardımcı olur.",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "description": "__MSG_extDescription__",
   "version": "0.2.0",
   "icons": {
     "16": "icons/icon16.png",
@@ -10,9 +11,7 @@
     "128": "icons/icon128.png"
   },
   "permissions": [
-    "activeTab",
     "downloads",
-    "storage",
     "tabs",
     "webRequest"
   ],
@@ -31,6 +30,7 @@
         "https://www.instagram.com/*"
       ],
       "js": [
+        "i18n.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -39,6 +39,7 @@
   "web_accessible_resources": [
     {
       "resources": [
+        "i18n.js",
         "zip-worker.html",
         "zip-worker.js"
       ],
@@ -48,7 +49,7 @@
     }
   ],
   "action": {
-    "default_title": "Story indir",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",

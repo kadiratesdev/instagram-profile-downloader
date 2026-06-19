@@ -1,0 +1,424 @@
+{
+  "extName": {
+    "message": "Instagram Bulk Downloader"
+  },
+  "extDescription": {
+    "message": "Tarayıcıda erişebildiğin Instagram profil, story ve highlight medyalarını toplu indirmeye yardımcı olur."
+  },
+  "actionTitle": {
+    "message": "Story indir"
+  },
+  "brandSubtitle": {
+    "message": "Story, highlight ve profil medyaları"
+  },
+  "ariaExtensionHeader": {
+    "message": "Eklenti başlığı"
+  },
+  "ariaStatus": {
+    "message": "Durum"
+  },
+  "ariaTools": {
+    "message": "Toplama ve indirme araçları"
+  },
+  "ariaMediaList": {
+    "message": "Medya listesi"
+  },
+  "ariaDeveloperLinks": {
+    "message": "Geliştirici bağlantıları"
+  },
+  "ariaGitHub": {
+    "message": "GitHub profili"
+  },
+  "statusCheckingTab": {
+    "message": "Sekme kontrol ediliyor..."
+  },
+  "statusReady": {
+    "message": "Hazır."
+  },
+  "btnScan": {
+    "message": "Tara"
+  },
+  "btnRefresh": {
+    "message": "Listeyi yenile"
+  },
+  "btnAutoCollect": {
+    "message": "Otomatik topla"
+  },
+  "btnClear": {
+    "message": "Temizle"
+  },
+  "labelSteps": {
+    "message": "Adım"
+  },
+  "labelDelay": {
+    "message": "Gecikme"
+  },
+  "flatFolderLabel": {
+    "message": "Hepsini aynı dizine kaydet"
+  },
+  "btnDownloadAllZip": {
+    "message": "Tümünü ZIP indir"
+  },
+  "btnDownloadSelected": {
+    "message": "Seçilileri indir"
+  },
+  "labelFilter": {
+    "message": "Filtre"
+  },
+  "filterAll": {
+    "message": "Tümü"
+  },
+  "filterImages": {
+    "message": "Görseller"
+  },
+  "filterVideos": {
+    "message": "Videolar"
+  },
+  "btnSelectAll": {
+    "message": "Seç"
+  },
+  "btnDeselectAll": {
+    "message": "Bırak"
+  },
+  "popupWrongPage": {
+    "message": "Bu eklenti Instagram story/highlight sayfasında çalışır."
+  },
+  "popupOpenStoriesFirst": {
+    "message": "Önce bir /stories/ sayfası aç."
+  },
+  "contextOpenStoryPage": {
+    "message": "Instagram story veya highlight sayfasında aç."
+  },
+  "contextHighlight": {
+    "message": "Highlight: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextStory": {
+    "message": "Story: @$1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noDimensions": {
+    "message": "boyut yok"
+  },
+  "emptyMediaList": {
+    "message": "Henüz medya yok. Story açıkken Tara veya Otomatik topla kullan."
+  },
+  "badgeVideo": {
+    "message": "video"
+  },
+  "badgeImage": {
+    "message": "görsel"
+  },
+  "mediaTitleVideo": {
+    "message": "Video"
+  },
+  "mediaTitleImage": {
+    "message": "Görsel"
+  },
+  "ariaSelectMedia": {
+    "message": "$1. medyayı seç",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorListFetch": {
+    "message": "Liste alınamadı."
+  },
+  "statusMediaCount": {
+    "message": "$1 medya yakalandı, $2 tanesi filtrede görünüyor.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusScanning": {
+    "message": "Taranıyor..."
+  },
+  "errorScanFailed": {
+    "message": "Tarama başarısız oldu."
+  },
+  "statusAutoCollectRunning": {
+    "message": "Otomatik toplama çalışıyor. Story sekmesini açık bırak."
+  },
+  "errorAutoCollectFailed": {
+    "message": "Otomatik toplama başarısız oldu."
+  },
+  "statusAutoCollectDone": {
+    "message": "Otomatik toplama bitti. $1 ilerleme denendi.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorNoMediaSelected": {
+    "message": "İndirilecek medya seçili değil."
+  },
+  "statusFetchingMedia": {
+    "message": "$1/$2 medya alınıyor...",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errorZipNoMedia": {
+    "message": "ZIP oluşturulmadı; geçerli medya alınamadı."
+  },
+  "firstErrorPrefix": {
+    "message": " İlk hata: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusWritingZip": {
+    "message": "$1 dosya ZIP'e yazılıyor...",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorZipDownloadFailed": {
+    "message": "ZIP indirme başlatılamadı."
+  },
+  "skippedInvalidMedia": {
+    "message": " $1 geçersiz medya atlandı.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusZipDownloaded": {
+    "message": "$1 dosya tek ZIP olarak indirildi.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusListCleared": {
+    "message": "Liste temizlendi."
+  },
+  "errorNoResponse": {
+    "message": "Yanıt alınamadı."
+  },
+  "errorNoActiveTab": {
+    "message": "Aktif sekme bulunamadı."
+  },
+  "errorNoContentScript": {
+    "message": "Content script yanıt vermedi."
+  },
+  "errorUnknownMediaType": {
+    "message": "bilinmeyen medya tipi"
+  },
+  "errEmptyFile": {
+    "message": "boş dosya"
+  },
+  "errMediaReturnedHtml": {
+    "message": "medya yerine $1 döndü",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPartialMp4": {
+    "message": "parçalı MP4 segmenti, tam video değil"
+  },
+  "errInvalidMp4": {
+    "message": "geçerli MP4 başlangıcı bulunamadı"
+  },
+  "errInvalidImage": {
+    "message": "geçerli görsel başlangıcı bulunamadı"
+  },
+  "errInvalidMedia": {
+    "message": "geçerli medya başlangıcı bulunamadı"
+  },
+  "profileBtnDownload": {
+    "message": "İçerikleri İndir"
+  },
+  "modalAriaLabel": {
+    "message": "Instagram içerik indirme"
+  },
+  "modalTitle": {
+    "message": "@$1 içerikleri",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "modalSubtitle": {
+    "message": "Erişilebilen medya tek ZIP içinde hazırlanır."
+  },
+  "modalSelectAll": {
+    "message": "Hepsini seç"
+  },
+  "modalPosts": {
+    "message": "Gönderileri indir"
+  },
+  "modalStories": {
+    "message": "Storyleri indir"
+  },
+  "modalHighlights": {
+    "message": "Sabit storyleri indir"
+  },
+  "modalFlatFolder": {
+    "message": "Hepsini aynı dizine kaydet"
+  },
+  "modalPostLimit": {
+    "message": "Gönderi limiti"
+  },
+  "modalClose": {
+    "message": "Kapat"
+  },
+  "modalStart": {
+    "message": "İndirmeyi başlat"
+  },
+  "modalReady": {
+    "message": "Hazır."
+  },
+  "modalSelectOneType": {
+    "message": "En az bir içerik türü seç."
+  },
+  "statusFetchingProfile": {
+    "message": "Profil bilgisi alınıyor..."
+  },
+  "statusFetchingPosts": {
+    "message": "Gönderiler alınıyor: $1/$2",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusFetchingStories": {
+    "message": "Storyler alınıyor..."
+  },
+  "statusFetchingHighlights": {
+    "message": "Sabit storyler alınıyor: $1/$2",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errProfileInfo": {
+    "message": "Profil bilgisi alınamadı."
+  },
+  "errNoDownloadableMedia": {
+    "message": "İndirilebilir medya bulunamadı."
+  },
+  "statusUniqueMediaFound": {
+    "message": "$1 benzersiz medya bulundu.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusZipDownloadedProfile": {
+    "message": "$1 medya ZIP olarak indirildi.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedMediaSuffix": {
+    "message": " $1 medya atlandı.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notePrefix": {
+    "message": " Not: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "postsFailed": {
+    "message": "Gönderiler alınamadı: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "storiesFailed": {
+    "message": "Storyler alınamadı: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "highlightsFailed": {
+    "message": "Sabit storyler alınamadı: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusZipPreparing": {
+    "message": "ZIP hazırlanıyor..."
+  },
+  "errZipWorkerTimeout": {
+    "message": "ZIP worker yanıt vermedi."
+  },
+  "errZipWorkerFailed": {
+    "message": "ZIP worker hata verdi."
+  },
+  "reasonNotStoryPage": {
+    "message": "Bu sayfa story/highlight sayfası değil."
+  },
+  "errAutoCollectRunning": {
+    "message": "Otomatik toplama zaten çalışıyor."
+  },
+  "statusDownloadingMedia": {
+    "message": "Medya indiriliyor: $1/$2",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "storyImageAlt": {
+    "message": "Story görseli"
+  }
+}

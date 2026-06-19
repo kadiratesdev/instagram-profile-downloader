@@ -85,11 +85,11 @@ function buildZipFilename(items, owner) {
 
 function validateBytes(item, bytes, contentType) {
   if (!bytes.length) {
-    return { ok: false, error: "boş dosya" };
+    return { ok: false, error: t("errEmptyFile") };
   }
 
   if (/text\/html|application\/json/i.test(contentType || "")) {
-    return { ok: false, error: `medya yerine ${contentType} döndü` };
+    return { ok: false, error: t("errMediaReturnedHtml", [contentType]) };
   }
 
   if (item.kind === "video") {
@@ -97,9 +97,9 @@ function validateBytes(item, bytes, contentType) {
       return { ok: true, extension: "mp4" };
     }
     if (bytes.length >= 8 && asciiSlice(bytes, 4, 8) === "moof") {
-      return { ok: false, error: "parçalı MP4 segmenti, tam video değil" };
+      return { ok: false, error: t("errPartialMp4") };
     }
-    return { ok: false, error: "geçerli MP4 başlangıcı bulunamadı" };
+    return { ok: false, error: t("errInvalidMp4") };
   }
 
   const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
@@ -111,7 +111,7 @@ function validateBytes(item, bytes, contentType) {
     return { ok: true, extension: extensionForItem(item, contentType) };
   }
 
-  return { ok: false, error: "geçerli medya başlangıcı bulunamadı" };
+  return { ok: false, error: t("errInvalidMedia") };
 }
 
 async function fetchItemBytes(item) {
@@ -287,7 +287,7 @@ async function runZipJob(records, options, progress) {
 
   for (let index = 0; index < records.length; index += 1) {
     const record = records[index];
-    progress(`Medya indiriliyor: ${index + 1}/${records.length}`);
+    progress(t("statusDownloadingMedia", [String(index + 1), String(records.length)]));
     try {
       const fetched = await fetchItemBytes(record);
       zipEntries.push({
@@ -301,18 +301,18 @@ async function runZipJob(records, options, progress) {
   }
 
   if (!zipEntries.length) {
-    const firstError = failures[0]?.error ? ` İlk hata: ${failures[0].error}` : "";
-    throw new Error(`ZIP oluşturulmadı; geçerli medya alınamadı.${firstError}`);
+    const firstError = failures[0]?.error ? t("firstErrorPrefix", [failures[0].error]) : "";
+    throw new Error(`${t("errorZipNoMedia")}${firstError}`);
   }
 
-  progress(`${zipEntries.length} dosya ZIP'e yazılıyor...`);
+  progress(t("statusWritingZip", [String(zipEntries.length)]));
   const zipBytes = createZip(zipEntries);
   const blobUrl = URL.createObjectURL(new Blob([zipBytes], { type: "application/zip" }));
 
   try {
     const result = await downloadBlob(blobUrl, buildZipFilename(records, options.owner));
     if (!result.ok) {
-      throw new Error(result.error || "ZIP indirme başlatılamadı.");
+      throw new Error(result.error || t("errorZipDownloadFailed"));
     }
     return { saved: zipEntries.length, failed: failures.length, downloadId: result.downloadId };
   } finally {

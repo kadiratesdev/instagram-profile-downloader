@@ -238,7 +238,7 @@ async function fetchProfileUser(username) {
   const json = await fetchInstagramJson(`/api/v1/users/web_profile_info/?username=${encodeURIComponent(username)}`);
   const user = json?.data?.user || json?.user;
   if (!user?.id) {
-    throw new Error("Profil bilgisi alınamadı.");
+    throw new Error(t("errProfileInfo"));
   }
 
   apiCache.set(cacheKey, { time: Date.now(), value: user });
@@ -510,7 +510,7 @@ async function collectProfilePosts(user, limit, updateStatus) {
 
   while (more && records.length < limit) {
     page += 1;
-    updateStatus(`Gönderiler alınıyor: ${records.length}/${limit}`);
+    updateStatus(t("statusFetchingPosts", [String(records.length), String(limit)]));
     const suffix = maxId ? `&max_id=${encodeURIComponent(maxId)}` : "";
     const json = await fetchInstagramJson(`/api/v1/feed/user/${encodeURIComponent(user.id)}/?count=12${suffix}`);
     const items = Array.isArray(json?.items) ? json.items : [];
@@ -545,7 +545,7 @@ async function collectProfilePosts(user, limit, updateStatus) {
 
 async function collectProfileStories(user, updateStatus) {
   const owner = user.username || parseProfileContext().owner;
-  updateStatus("Storyler alınıyor...");
+  updateStatus(t("statusFetchingStories"));
   const context = {
     isStory: true,
     mode: "story",
@@ -598,7 +598,7 @@ async function collectProfileHighlights(user, updateStatus) {
   for (let index = 0; index < tray.length; index += 1) {
     const highlight = tray[index];
     const reelId = normalizeHighlightReelId(highlight.id);
-    updateStatus(`Sabit storyler alınıyor: ${index + 1}/${tray.length}`);
+    updateStatus(t("statusFetchingHighlights", [String(index + 1), String(tray.length)]));
     try {
       const context = {
         isStory: true,
@@ -705,11 +705,11 @@ function asciiSlice(bytes, start, end) {
 
 function validateProfileBytes(item, bytes, contentType) {
   if (!bytes.length) {
-    return { ok: false, error: "boş dosya" };
+    return { ok: false, error: t("errEmptyFile") };
   }
 
   if (/text\/html|application\/json/i.test(contentType || "")) {
-    return { ok: false, error: `medya yerine ${contentType} döndü` };
+    return { ok: false, error: t("errMediaReturnedHtml", [contentType]) };
   }
 
   if (item.kind === "video") {
@@ -717,9 +717,9 @@ function validateProfileBytes(item, bytes, contentType) {
       return { ok: true, extension: "mp4" };
     }
     if (bytes.length >= 8 && asciiSlice(bytes, 4, 8) === "moof") {
-      return { ok: false, error: "parçalı MP4 segmenti, tam video değil" };
+      return { ok: false, error: t("errPartialMp4") };
     }
-    return { ok: false, error: "geçerli MP4 başlangıcı bulunamadı" };
+    return { ok: false, error: t("errInvalidMp4") };
   }
 
   const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
@@ -731,7 +731,7 @@ function validateProfileBytes(item, bytes, contentType) {
     return { ok: true, extension: extensionForProfileItem(item, contentType) };
   }
 
-  return { ok: false, error: "geçerli medya başlangıcı bulunamadı" };
+  return { ok: false, error: t("errInvalidMedia") };
 }
 
 async function fetchProfileItemBytes(item) {
@@ -918,7 +918,7 @@ async function runZipWorker(records, options, updateStatus) {
   return new Promise((resolve, reject) => {
     const timeout = window.setTimeout(() => {
       window.removeEventListener("message", handleMessage);
-      reject(new Error("ZIP worker yanıt vermedi."));
+      reject(new Error(t("errZipWorkerTimeout")));
     }, 20 * 60 * 1000);
 
     function cleanup() {
@@ -937,7 +937,7 @@ async function runZipWorker(records, options, updateStatus) {
       }
 
       if (message.type === "IG_BULK_ZIP_PROGRESS") {
-        updateStatus(message.status || "ZIP hazırlanıyor...");
+        updateStatus(message.status || t("statusZipPreparing"));
         return;
       }
 
@@ -945,7 +945,7 @@ async function runZipWorker(records, options, updateStatus) {
       if (message.type === "IG_BULK_ZIP_DONE") {
         resolve(message.result || { saved: 0, failed: 0 });
       } else {
-        reject(new Error(message.error || "ZIP worker hata verdi."));
+        reject(new Error(message.error || t("errZipWorkerFailed")));
       }
     }
 
@@ -960,7 +960,7 @@ async function runZipWorker(records, options, updateStatus) {
 }
 
 async function runProfileBulkDownload(profileContext, options, updateStatus) {
-  updateStatus("Profil bilgisi alınıyor...");
+  updateStatus(t("statusFetchingProfile"));
   const user = await fetchProfileUser(profileContext.owner);
   const records = [];
   const notes = [];
@@ -969,7 +969,7 @@ async function runProfileBulkDownload(profileContext, options, updateStatus) {
     try {
       records.push(...await collectProfilePosts(user, options.maxPosts, updateStatus));
     } catch (error) {
-      notes.push(`Gönderiler alınamadı: ${error?.message || error}`);
+      notes.push(t("postsFailed", [error?.message || String(error)]));
       const fallbackEdges = user.edge_owner_to_timeline_media?.edges || [];
       for (const edge of fallbackEdges) {
         records.push(...extractGraphNodeMedia(edge.node, user.username || profileContext.owner, "post"));
@@ -981,7 +981,7 @@ async function runProfileBulkDownload(profileContext, options, updateStatus) {
     try {
       records.push(...await collectProfileStories(user, updateStatus));
     } catch (error) {
-      notes.push(`Storyler alınamadı: ${error?.message || error}`);
+      notes.push(t("storiesFailed", [error?.message || String(error)]));
     }
   }
 
@@ -989,20 +989,20 @@ async function runProfileBulkDownload(profileContext, options, updateStatus) {
     try {
       records.push(...await collectProfileHighlights(user, updateStatus));
     } catch (error) {
-      notes.push(`Sabit storyler alınamadı: ${error?.message || error}`);
+      notes.push(t("highlightsFailed", [error?.message || String(error)]));
     }
   }
 
   const unique = uniqueRecords(records);
   if (!unique.length) {
-    throw new Error(notes.length ? notes.join(" | ") : "İndirilebilir medya bulunamadı.");
+    throw new Error(notes.length ? notes.join(" | ") : t("errNoDownloadableMedia"));
   }
 
-  updateStatus(`${unique.length} benzersiz medya bulundu.`);
+  updateStatus(t("statusUniqueMediaFound", [String(unique.length)]));
   const result = await downloadProfileRecordsAsZip(unique, { ...options, owner: user.username || profileContext.owner }, updateStatus);
-  const skipped = result.failed ? ` ${result.failed} medya atlandı.` : "";
-  const noteText = notes.length ? ` Not: ${notes.join(" | ")}` : "";
-  updateStatus(`${result.saved} medya ZIP olarak indirildi.${skipped}${noteText}`);
+  const skipped = result.failed ? t("skippedMediaSuffix", [String(result.failed)]) : "";
+  const noteText = notes.length ? t("notePrefix", [notes.join(" | ")]) : "";
+  updateStatus(`${t("statusZipDownloadedProfile", [String(result.saved)])}${skipped}${noteText}`);
   return result;
 }
 
@@ -1194,7 +1194,7 @@ function ensureProfileButton() {
     const button = document.createElement("button");
     button.id = "ig-bulk-profile-button";
     button.type = "button";
-    button.textContent = "İçerikleri İndir";
+    button.textContent = t("profileBtnDownload");
     button.addEventListener("click", () => openProfileDownloadModal(parseProfileContext()));
     entry.append(button);
   }
@@ -1233,22 +1233,22 @@ function openProfileDownloadModal(profileContext) {
   const backdrop = document.createElement("div");
   backdrop.id = "ig-bulk-modal-backdrop";
   backdrop.innerHTML = `
-    <section id="ig-bulk-modal" role="dialog" aria-modal="true" aria-label="Instagram içerik indirme">
-      <h2>@${escapeHtml(profileContext.owner)} içerikleri</h2>
-      <p class="ig-bulk-subtitle">Erişilebilen medya tek ZIP içinde hazırlanır.</p>
+    <section id="ig-bulk-modal" role="dialog" aria-modal="true" aria-label="${escapeHtml(t("modalAriaLabel"))}">
+      <h2>${escapeHtml(t("modalTitle", [profileContext.owner]))}</h2>
+      <p class="ig-bulk-subtitle">${escapeHtml(t("modalSubtitle"))}</p>
       <div class="ig-bulk-options">
-        <label><input id="ig-bulk-all" type="checkbox" checked> Hepsini seç</label>
-        <label><input class="ig-bulk-kind" id="ig-bulk-posts" type="checkbox" checked> Gönderileri indir</label>
-        <label><input class="ig-bulk-kind" id="ig-bulk-stories" type="checkbox" checked> Storyleri indir</label>
-        <label><input class="ig-bulk-kind" id="ig-bulk-highlights" type="checkbox" checked> Sabit storyleri indir</label>
-        <label><input id="ig-bulk-flat" type="checkbox" checked> Hepsini aynı dizine kaydet</label>
-        <label class="ig-bulk-limit">Gönderi limiti <input id="ig-bulk-max-posts" type="number" min="1" max="2000" value="300"></label>
+        <label><input id="ig-bulk-all" type="checkbox" checked> ${escapeHtml(t("modalSelectAll"))}</label>
+        <label><input class="ig-bulk-kind" id="ig-bulk-posts" type="checkbox" checked> ${escapeHtml(t("modalPosts"))}</label>
+        <label><input class="ig-bulk-kind" id="ig-bulk-stories" type="checkbox" checked> ${escapeHtml(t("modalStories"))}</label>
+        <label><input class="ig-bulk-kind" id="ig-bulk-highlights" type="checkbox" checked> ${escapeHtml(t("modalHighlights"))}</label>
+        <label><input id="ig-bulk-flat" type="checkbox" checked> ${escapeHtml(t("modalFlatFolder"))}</label>
+        <label class="ig-bulk-limit">${escapeHtml(t("modalPostLimit"))} <input id="ig-bulk-max-posts" type="number" min="1" max="2000" value="300"></label>
       </div>
       <div class="ig-bulk-actions">
-        <button id="ig-bulk-close" type="button">Kapat</button>
-        <button id="ig-bulk-start" class="primary" type="button">İndirmeyi başlat</button>
+        <button id="ig-bulk-close" type="button">${escapeHtml(t("modalClose"))}</button>
+        <button id="ig-bulk-start" class="primary" type="button">${escapeHtml(t("modalStart"))}</button>
       </div>
-      <p id="ig-bulk-status">Hazır.</p>
+      <p id="ig-bulk-status">${escapeHtml(t("modalReady"))}</p>
       <div class="ig-bulk-credit">
         <a href="https://kadirates.dev/" target="_blank" rel="noreferrer">kadirates.dev</a>
         <span aria-hidden="true">·</span>
@@ -1297,7 +1297,7 @@ function openProfileDownloadModal(profileContext) {
     };
 
     if (!options.posts && !options.stories && !options.highlights) {
-      updateStatus("En az bir içerik türü seç.");
+      updateStatus(t("modalSelectOneType"));
       return;
     }
 
@@ -1344,7 +1344,7 @@ async function sendContext() {
 async function collectAndSend({ force = false } = {}) {
   const context = parseInstagramContext();
   if (!context.isStory) {
-    return { ok: false, items: [], reason: "Bu sayfa story/highlight sayfası değil." };
+    return { ok: false, items: [], reason: t("reasonNotStoryPage") };
   }
 
   let apiItems = [];
@@ -1492,7 +1492,7 @@ function sleep(ms) {
 
 async function autoCollect({ steps = 40, delay = 1800 } = {}) {
   if (autoCollectRunning) {
-    return { ok: false, error: "Otomatik toplama zaten çalışıyor." };
+    return { ok: false, error: t("errAutoCollectRunning") };
   }
 
   autoCollectRunning = true;

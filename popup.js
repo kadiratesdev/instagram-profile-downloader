@@ -38,7 +38,7 @@ function sendToRuntime(message) {
         resolve({ ok: false, error: chrome.runtime.lastError.message });
         return;
       }
-      resolve(response || { ok: false, error: "Yanıt alınamadı." });
+      resolve(response || { ok: false, error: t("errorNoResponse") });
     });
   });
 }
@@ -46,7 +46,7 @@ function sendToRuntime(message) {
 function sendToTab(message) {
   return new Promise((resolve) => {
     if (!activeTab?.id) {
-      resolve({ ok: false, error: "Aktif sekme bulunamadı." });
+      resolve({ ok: false, error: t("errorNoActiveTab") });
       return;
     }
 
@@ -55,7 +55,7 @@ function sendToTab(message) {
         resolve({ ok: false, error: chrome.runtime.lastError.message });
         return;
       }
-      resolve(response || { ok: false, error: "Content script yanıt vermedi." });
+      resolve(response || { ok: false, error: t("errorNoContentScript") });
     });
   });
 }
@@ -105,20 +105,20 @@ function syncSelectionWithItems() {
 
 function contextText(context) {
   if (!context?.isStory) {
-    return "Instagram story veya highlight sayfasında aç.";
+    return t("contextOpenStoryPage");
   }
 
   if (context.mode === "highlight") {
-    return `Highlight: ${context.highlightId}`;
+    return t("contextHighlight", [context.highlightId]);
   }
 
-  return `Story: @${context.owner}`;
+  return t("contextStory", [context.owner]);
 }
 
 function dimensionsText(item) {
   const width = item.width || item.displayWidth;
   const height = item.height || item.displayHeight;
-  return width && height ? `${width}x${height}` : "boyut yok";
+  return width && height ? `${width}x${height}` : t("noDimensions");
 }
 
 function sanitizePathPart(value) {
@@ -206,11 +206,11 @@ function asciiSlice(bytes, start, end) {
 
 function validateBytes(item, bytes, contentType) {
   if (!bytes.length) {
-    return { ok: false, error: "boş dosya" };
+    return { ok: false, error: t("errEmptyFile") };
   }
 
   if (/text\/html|application\/json/i.test(contentType || "")) {
-    return { ok: false, error: `medya yerine ${contentType} döndü` };
+    return { ok: false, error: t("errMediaReturnedHtml", [contentType]) };
   }
 
   if (item.kind === "video") {
@@ -218,9 +218,9 @@ function validateBytes(item, bytes, contentType) {
       return { ok: true, extension: "mp4" };
     }
     if (bytes.length >= 8 && asciiSlice(bytes, 4, 8) === "moof") {
-      return { ok: false, error: "parçalı MP4 segmenti, tam video değil" };
+      return { ok: false, error: t("errPartialMp4") };
     }
-    return { ok: false, error: "geçerli MP4 başlangıcı bulunamadı" };
+    return { ok: false, error: t("errInvalidMp4") };
   }
 
   if (item.kind === "image") {
@@ -233,10 +233,10 @@ function validateBytes(item, bytes, contentType) {
       return { ok: true, extension: extensionForItem(item, contentType) };
     }
 
-    return { ok: false, error: "geçerli görsel başlangıcı bulunamadı" };
+    return { ok: false, error: t("errInvalidImage") };
   }
 
-  return { ok: false, error: "bilinmeyen medya tipi" };
+  return { ok: false, error: t("errorUnknownMediaType") };
 }
 
 async function fetchItemBytes(item) {
@@ -401,7 +401,7 @@ function render() {
   if (!visibleItems.length) {
     const empty = document.createElement("div");
     empty.className = "empty";
-    empty.textContent = "Henüz medya yok. Story açıkken Tara veya Otomatik topla kullan.";
+    empty.textContent = t("emptyMediaList");
     elements.mediaList.append(empty);
     return;
   }
@@ -417,7 +417,7 @@ function render() {
 
     const badge = document.createElement("span");
     badge.className = "badge";
-    badge.textContent = item.kind === "video" ? "video" : "görsel";
+    badge.textContent = item.kind === "video" ? t("badgeVideo") : t("badgeImage");
     preview.append(badge);
 
     if (item.kind === "video") {
@@ -430,7 +430,7 @@ function render() {
     } else {
       const image = document.createElement("img");
       image.src = item.url;
-      image.alt = "Story görseli";
+      image.alt = t("storyImageAlt");
       image.loading = "lazy";
       preview.append(image);
     }
@@ -441,7 +441,7 @@ function render() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = selectedIds.has(item.id);
-    checkbox.setAttribute("aria-label", `${index + 1}. medyayı seç`);
+    checkbox.setAttribute("aria-label", t("ariaSelectMedia", [String(index + 1)]));
     checkbox.addEventListener("change", () => {
       if (checkbox.checked) {
         selectedIds.add(item.id);
@@ -454,7 +454,7 @@ function render() {
     meta.className = "meta";
 
     const title = document.createElement("strong");
-    title.textContent = `${index + 1}. ${item.kind === "video" ? "Video" : "Görsel"}`;
+    title.textContent = `${index + 1}. ${item.kind === "video" ? t("mediaTitleVideo") : t("mediaTitleImage")}`;
 
     const detail = document.createElement("span");
     detail.textContent = `${dimensionsText(item)} · ${item.sources?.join("+") || item.source}`;
@@ -479,24 +479,24 @@ async function refreshItems() {
   });
 
   if (!response.ok) {
-    setStatus(response.error || "Liste alınamadı.");
+    setStatus(response.error || t("errorListFetch"));
     return;
   }
 
   items = response.items || [];
   syncSelectionWithItems();
   elements.contextLabel.textContent = contextText(response.context);
-  setStatus(`${items.length} medya yakalandı, ${filteredItems().length} tanesi filtrede görünüyor.`);
+  setStatus(t("statusMediaCount", [String(items.length), String(filteredItems().length)]));
   render();
 }
 
 async function scanNow() {
   setBusy(true);
-  setStatus("Taranıyor...");
+  setStatus(t("statusScanning"));
 
   const response = await sendToTab({ type: "IG_BULK_SCAN_NOW" });
   if (!response.ok) {
-    setStatus(response.error || "Tarama başarısız oldu.");
+    setStatus(response.error || t("errorScanFailed"));
   }
 
   await refreshItems();
@@ -508,7 +508,7 @@ async function autoCollect() {
   const steps = Math.min(Math.max(Number(elements.stepsInput.value) || 50, 1), 250);
   const delay = Math.min(Math.max(Number(elements.delayInput.value) || 1800, 800), 8000);
 
-  setStatus("Otomatik toplama çalışıyor. Story sekmesini açık bırak.");
+  setStatus(t("statusAutoCollectRunning"));
   const response = await sendToTab({
     type: "IG_BULK_AUTO_COLLECT",
     steps,
@@ -516,9 +516,9 @@ async function autoCollect() {
   });
 
   if (!response.ok) {
-    setStatus(response.error || "Otomatik toplama başarısız oldu.");
+    setStatus(response.error || t("errorAutoCollectFailed"));
   } else {
-    setStatus(`Otomatik toplama bitti. ${response.moved || 0} ilerleme denendi.`);
+    setStatus(t("statusAutoCollectDone", [String(response.moved || 0)]));
   }
 
   await refreshItems();
@@ -532,7 +532,7 @@ async function downloadItems(scope) {
     : visibleItems;
 
   if (!selectedItems.length) {
-    setStatus("İndirilecek medya seçili değil.");
+    setStatus(t("errorNoMediaSelected"));
     return;
   }
 
@@ -543,7 +543,7 @@ async function downloadItems(scope) {
 
   for (let index = 0; index < selectedItems.length; index += 1) {
     const item = selectedItems[index];
-    setStatus(`${index + 1}/${selectedItems.length} medya alınıyor...`);
+    setStatus(t("statusFetchingMedia", [String(index + 1), String(selectedItems.length)]));
     try {
       const fetched = await fetchItemBytes(item);
       zipEntries.push({
@@ -560,23 +560,23 @@ async function downloadItems(scope) {
   }
 
   if (!zipEntries.length) {
-    const firstError = failures[0]?.error ? ` İlk hata: ${failures[0].error}` : "";
-    setStatus(`ZIP oluşturulmadı; geçerli medya alınamadı.${firstError}`);
+    const firstError = failures[0]?.error ? t("firstErrorPrefix", [failures[0].error]) : "";
+    setStatus(`${t("errorZipNoMedia")}${firstError}`);
     setBusy(false);
     return;
   }
 
-  setStatus(`${zipEntries.length} dosya ZIP'e yazılıyor...`);
+  setStatus(t("statusWritingZip", [String(zipEntries.length)]));
   const zipBytes = createZip(zipEntries);
   const blobUrl = URL.createObjectURL(new Blob([zipBytes], { type: "application/zip" }));
   const response = await downloadBlob(blobUrl, buildZipFilename(selectedItems));
   window.setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
 
   if (!response.ok) {
-    setStatus(response.error || "ZIP indirme başlatılamadı.");
+    setStatus(response.error || t("errorZipDownloadFailed"));
   } else {
-    const skipped = failures.length ? ` ${failures.length} geçersiz medya atlandı.` : "";
-    setStatus(`${zipEntries.length} dosya tek ZIP olarak indirildi.${skipped}`);
+    const skipped = failures.length ? t("skippedInvalidMedia", [String(failures.length)]) : "";
+    setStatus(`${t("statusZipDownloaded", [String(zipEntries.length)])}${skipped}`);
   }
 
   setBusy(false);
@@ -589,16 +589,17 @@ async function clearItems() {
   });
   items = [];
   selectedIds.clear();
-  setStatus("Liste temizlendi.");
+  setStatus(t("statusListCleared"));
   render();
 }
 
 async function init() {
+  applyDomI18n();
   activeTab = await queryActiveTab();
 
   if (!activeTab || !isStoryUrl(activeTab.url || "")) {
-    elements.contextLabel.textContent = "Bu eklenti Instagram story/highlight sayfasında çalışır.";
-    setStatus("Önce bir /stories/ sayfası aç.");
+    elements.contextLabel.textContent = t("popupWrongPage");
+    setStatus(t("popupOpenStoriesFirst"));
     render();
     return;
   }
@@ -610,7 +611,7 @@ async function init() {
   elements.downloadSelectedButton.addEventListener("click", () => downloadItems("selected"));
   elements.clearButton.addEventListener("click", clearItems);
   elements.filterSelect.addEventListener("change", () => {
-    setStatus(`${items.length} medya yakalandı, ${filteredItems().length} tanesi filtrede görünüyor.`);
+    setStatus(t("statusMediaCount", [String(items.length), String(filteredItems().length)]));
     render();
   });
   elements.selectAllButton.addEventListener("click", () => {

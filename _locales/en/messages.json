@@ -1,0 +1,424 @@
+{
+  "extName": {
+    "message": "Instagram Bulk Downloader"
+  },
+  "extDescription": {
+    "message": "Helps you bulk-download Instagram profile, story, and highlight media you can already view in the browser."
+  },
+  "actionTitle": {
+    "message": "Download stories"
+  },
+  "brandSubtitle": {
+    "message": "Story, highlight, and profile media"
+  },
+  "ariaExtensionHeader": {
+    "message": "Extension header"
+  },
+  "ariaStatus": {
+    "message": "Status"
+  },
+  "ariaTools": {
+    "message": "Collection and download tools"
+  },
+  "ariaMediaList": {
+    "message": "Media list"
+  },
+  "ariaDeveloperLinks": {
+    "message": "Developer links"
+  },
+  "ariaGitHub": {
+    "message": "GitHub profile"
+  },
+  "statusCheckingTab": {
+    "message": "Checking tab..."
+  },
+  "statusReady": {
+    "message": "Ready."
+  },
+  "btnScan": {
+    "message": "Scan"
+  },
+  "btnRefresh": {
+    "message": "Refresh list"
+  },
+  "btnAutoCollect": {
+    "message": "Auto collect"
+  },
+  "btnClear": {
+    "message": "Clear"
+  },
+  "labelSteps": {
+    "message": "Steps"
+  },
+  "labelDelay": {
+    "message": "Delay"
+  },
+  "flatFolderLabel": {
+    "message": "Save everything in one folder"
+  },
+  "btnDownloadAllZip": {
+    "message": "Download all as ZIP"
+  },
+  "btnDownloadSelected": {
+    "message": "Download selected"
+  },
+  "labelFilter": {
+    "message": "Filter"
+  },
+  "filterAll": {
+    "message": "All"
+  },
+  "filterImages": {
+    "message": "Images"
+  },
+  "filterVideos": {
+    "message": "Videos"
+  },
+  "btnSelectAll": {
+    "message": "Select"
+  },
+  "btnDeselectAll": {
+    "message": "Clear"
+  },
+  "popupWrongPage": {
+    "message": "This extension works on Instagram story/highlight pages."
+  },
+  "popupOpenStoriesFirst": {
+    "message": "Open a /stories/ page first."
+  },
+  "contextOpenStoryPage": {
+    "message": "Open an Instagram story or highlight page."
+  },
+  "contextHighlight": {
+    "message": "Highlight: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "contextStory": {
+    "message": "Story: @$1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "noDimensions": {
+    "message": "no size"
+  },
+  "emptyMediaList": {
+    "message": "No media yet. Use Scan or Auto collect while a story is open."
+  },
+  "badgeVideo": {
+    "message": "video"
+  },
+  "badgeImage": {
+    "message": "image"
+  },
+  "mediaTitleVideo": {
+    "message": "Video"
+  },
+  "mediaTitleImage": {
+    "message": "Image"
+  },
+  "ariaSelectMedia": {
+    "message": "Select media $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorListFetch": {
+    "message": "Could not load the list."
+  },
+  "statusMediaCount": {
+    "message": "$1 media captured, $2 shown in the filter.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusScanning": {
+    "message": "Scanning..."
+  },
+  "errorScanFailed": {
+    "message": "Scan failed."
+  },
+  "statusAutoCollectRunning": {
+    "message": "Auto collect is running. Keep the story tab open."
+  },
+  "errorAutoCollectFailed": {
+    "message": "Auto collect failed."
+  },
+  "statusAutoCollectDone": {
+    "message": "Auto collect finished. Tried $1 advances.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorNoMediaSelected": {
+    "message": "No media selected to download."
+  },
+  "statusFetchingMedia": {
+    "message": "Fetching $1/$2 media...",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errorZipNoMedia": {
+    "message": "ZIP was not created; no valid media could be fetched."
+  },
+  "firstErrorPrefix": {
+    "message": " First error: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusWritingZip": {
+    "message": "Writing $1 files to ZIP...",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errorZipDownloadFailed": {
+    "message": "Could not start ZIP download."
+  },
+  "skippedInvalidMedia": {
+    "message": " $1 invalid media skipped.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusZipDownloaded": {
+    "message": "$1 files downloaded as a single ZIP.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusListCleared": {
+    "message": "List cleared."
+  },
+  "errorNoResponse": {
+    "message": "No response received."
+  },
+  "errorNoActiveTab": {
+    "message": "Active tab not found."
+  },
+  "errorNoContentScript": {
+    "message": "Content script did not respond."
+  },
+  "errorUnknownMediaType": {
+    "message": "Unknown media type"
+  },
+  "errEmptyFile": {
+    "message": "empty file"
+  },
+  "errMediaReturnedHtml": {
+    "message": "received $1 instead of media",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "errPartialMp4": {
+    "message": "fragmented MP4 segment, not a full video"
+  },
+  "errInvalidMp4": {
+    "message": "valid MP4 header not found"
+  },
+  "errInvalidImage": {
+    "message": "valid image header not found"
+  },
+  "errInvalidMedia": {
+    "message": "valid media header not found"
+  },
+  "profileBtnDownload": {
+    "message": "Download content"
+  },
+  "modalAriaLabel": {
+    "message": "Instagram content download"
+  },
+  "modalTitle": {
+    "message": "@$1 content",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "modalSubtitle": {
+    "message": "Accessible media is prepared in a single ZIP file."
+  },
+  "modalSelectAll": {
+    "message": "Select all"
+  },
+  "modalPosts": {
+    "message": "Download posts"
+  },
+  "modalStories": {
+    "message": "Download stories"
+  },
+  "modalHighlights": {
+    "message": "Download highlights"
+  },
+  "modalFlatFolder": {
+    "message": "Save everything in one folder"
+  },
+  "modalPostLimit": {
+    "message": "Post limit"
+  },
+  "modalClose": {
+    "message": "Close"
+  },
+  "modalStart": {
+    "message": "Start download"
+  },
+  "modalReady": {
+    "message": "Ready."
+  },
+  "modalSelectOneType": {
+    "message": "Select at least one content type."
+  },
+  "statusFetchingProfile": {
+    "message": "Fetching profile info..."
+  },
+  "statusFetchingPosts": {
+    "message": "Fetching posts: $1/$2",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "statusFetchingStories": {
+    "message": "Fetching stories..."
+  },
+  "statusFetchingHighlights": {
+    "message": "Fetching highlights: $1/$2",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "errProfileInfo": {
+    "message": "Could not fetch profile info."
+  },
+  "errNoDownloadableMedia": {
+    "message": "No downloadable media found."
+  },
+  "statusUniqueMediaFound": {
+    "message": "$1 unique media items found.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusZipDownloadedProfile": {
+    "message": "$1 media items downloaded as ZIP.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "skippedMediaSuffix": {
+    "message": " $1 media skipped.",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "notePrefix": {
+    "message": " Note: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "postsFailed": {
+    "message": "Posts could not be fetched: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "storiesFailed": {
+    "message": "Stories could not be fetched: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "highlightsFailed": {
+    "message": "Highlights could not be fetched: $1",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      }
+    }
+  },
+  "statusZipPreparing": {
+    "message": "Preparing ZIP..."
+  },
+  "errZipWorkerTimeout": {
+    "message": "ZIP worker did not respond."
+  },
+  "errZipWorkerFailed": {
+    "message": "ZIP worker failed."
+  },
+  "reasonNotStoryPage": {
+    "message": "This page is not a story/highlight page."
+  },
+  "errAutoCollectRunning": {
+    "message": "Auto collect is already running."
+  },
+  "statusDownloadingMedia": {
+    "message": "Downloading media: $1/$2",
+    "placeholders": {
+      "1": {
+        "content": "$1"
+      },
+      "2": {
+        "content": "$2"
+      }
+    }
+  },
+  "storyImageAlt": {
+    "message": "Story image"
+  }
+}
